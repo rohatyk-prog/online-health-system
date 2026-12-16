@@ -3,9 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VitalPulse | Kişiselleştirilmiş Sağlık & Yapay Zeka Koçluk Portalı</title>
+    <title>VitalPulse | Kişiselleştirilmiş Sağlık & Yaşam Asistanı</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/tr.js"></script>
     <link rel="stylesheet" href="project.css">
 </head>
 <body>
@@ -14,83 +18,93 @@
         <div class="nav-container">
             <div class="brand">
                 <div class="brand-logo">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
-                    </svg>
+                    <i data-lucide="activity"></i>
                 </div>
                 <div>
                     <h1>VitalPulse</h1>
-                    <span class="tagline">Akıllı Sağlık & AI Yaşam Koçu</span>
+                    <span class="tagline">Akıllı Sağlık & AI Yaşam Asistanı</span>
                 </div>
             </div>
 
             <nav class="nav-tabs">
-                <button type="button" class="nav-link active" data-view="dashboardView">📋 Günlük Kayıt</button>
-                <button type="button" class="nav-link" data-view="analyticsView">📊 7 Günlük Analiz</button>
-                <button type="button" class="nav-link" data-view="reportView">📄 Sağlık Raporu (PDF)</button>
+                <button type="button" class="nav-link active" data-view="dashboardView">
+                    <i data-lucide="clipboard-list"></i>
+                    <span>Günlük Kayıt</span>
+                </button>
+                <button type="button" class="nav-link" data-view="analyticsView">
+                    <i data-lucide="bar-chart-3"></i>
+                    <span>7 Günlük Analiz</span>
+                </button>
+                <button type="button" class="nav-link" data-view="reportView">
+                    <i data-lucide="file-text"></i>
+                    <span>Sağlık Raporu</span>
+                </button>
             </nav>
 
             <div class="nav-actions">
-                <span class="date-pill" id="currentDateBadge">📅 Yükleniyor...</span>
-                <button type="button" class="auth-btn" id="openProfileModalBtn">👤 <span id="navUserName">Giriş Yap</span></button>
-                <button type="button" class="theme-toggle" id="themeToggle" title="Tema Değiştir">🌙</button>
+                <span class="date-pill" id="currentDateBadge">
+                    <i data-lucide="calendar"></i>
+                    <span id="navDateText">Yükleniyor...</span>
+                </span>
+                <button type="button" class="auth-btn" id="openProfileModalBtn">
+                    <i data-lucide="user"></i>
+                    <span id="navUserName">Profilim</span>
+                </button>
+                <button type="button" class="theme-toggle" id="themeToggle" title="Tema Değiştir">
+                    <i data-lucide="moon" id="themeIcon"></i>
+                </button>
             </div>
         </div>
     </header>
 
     <section class="hero-banner">
         <div class="hero-content">
-            <span class="hero-badge">✨ Yapay Zeka Destekli Kişisel Sağlık Takibi</span>
-            <h2>Sağlıklı Yaşam Yolculuğunuzu Verilerle Yönetin</h2>
-            <p>Günlük kalori, su tüketimi, uyku süresi ve egzersiz verilerinizi kaydedin; 7 günlük gelişim grafiğinizi inceleyin ve kişiselleştirilmiş PDF sağlık raporunuzu anında oluşturun.</p>
+            <div class="hero-text">
+                <h2>Sağlıklı yaşam verilerinizi tek panelde takip edin</h2>
+                <p>Günlük kalori, su, uyku ve egzersiz kayıtlarınızı oluşturun; 7 günlük trendleri inceleyip kişisel raporunuzu alın.</p>
+            </div>
+            <span class="hero-badge">
+                <i data-lucide="sparkles"></i>
+                <span>Yapay zeka destekli analiz</span>
+            </span>
         </div>
     </section>
 
     <section class="metrics-strip">
         <div class="metric-mini-card">
-            <div class="ring-wrapper">
-                <svg class="progress-ring" width="54" height="54">
-                    <circle class="ring-bg" cx="27" cy="27" r="22"/>
-                    <circle class="ring-fill water-ring" id="waterRing" cx="27" cy="27" r="22"/>
-                </svg>
-                <span class="ring-icon">💧</span>
+            <div class="metric-icon-box water-bg">
+                <i data-lucide="droplets"></i>
             </div>
             <div>
-                <span class="metric-label">Günlük Su Hedefi</span>
-                <strong class="metric-val" id="waterGoalText">0 / 2000 ml</strong>
+                <span class="metric-label">Son Su Kaydı</span>
+                <strong class="metric-val" id="lastWaterText">Kayıt yok</strong>
             </div>
         </div>
 
         <div class="metric-mini-card">
-            <div class="ring-wrapper">
-                <svg class="progress-ring" width="54" height="54">
-                    <circle class="ring-bg" cx="27" cy="27" r="22"/>
-                    <circle class="ring-fill sleep-ring" id="sleepRing" cx="27" cy="27" r="22"/>
-                </svg>
-                <span class="ring-icon">😴</span>
+            <div class="metric-icon-box sleep-bg">
+                <i data-lucide="moon"></i>
             </div>
             <div>
-                <span class="metric-label">Uyku Hedefi</span>
-                <strong class="metric-val" id="sleepGoalText">0 / 7.0 saat</strong>
+                <span class="metric-label">Son Uyku Kaydı</span>
+                <strong class="metric-val" id="lastSleepText">Kayıt yok</strong>
             </div>
         </div>
 
         <div class="metric-mini-card">
-            <div class="ring-wrapper">
-                <svg class="progress-ring" width="54" height="54">
-                    <circle class="ring-bg" cx="27" cy="27" r="22"/>
-                    <circle class="ring-fill active-ring" id="activeRing" cx="27" cy="27" r="22"/>
-                </svg>
-                <span class="ring-icon">⚡</span>
+            <div class="metric-icon-box active-bg">
+                <i data-lucide="zap"></i>
             </div>
             <div>
-                <span class="metric-label">Aktif Egzersiz Hedefi</span>
-                <strong class="metric-val" id="activeGoalText">0 / 30 dk</strong>
+                <span class="metric-label">Son Egzersiz Kaydı</span>
+                <strong class="metric-val" id="lastActiveText">Kayıt yok</strong>
             </div>
         </div>
 
         <div class="metric-mini-card">
-            <div class="bmi-icon-box">⚖️</div>
+            <div class="metric-icon-box bmi-bg">
+                <i data-lucide="scale"></i>
+            </div>
             <div>
                 <span class="metric-label">Vücut Kitle İndeksi (VKİ)</span>
                 <strong class="metric-val" id="bmiResultText">Hesaplanmadı</strong>
@@ -103,12 +117,12 @@
             <div class="stepper">
                 <div class="step active" data-step="1">
                     <span class="step-num">1</span>
-                    <span class="step-title">Profil & Beslenme</span>
+                    <span class="step-title">Profil ve Beslenme</span>
                 </div>
                 <div class="step-line" id="stepLine1"></div>
                 <div class="step" data-step="2">
                     <span class="step-num">2</span>
-                    <span class="step-title">Uyku & Aktivite</span>
+                    <span class="step-title">Uyku ve Aktivite</span>
                 </div>
             </div>
 
@@ -119,29 +133,35 @@
             <form id="healthform">
                 <div class="form-step active" id="step1">
                     <div class="step-header">
-                        <h2>Günlük Beslenme ve Su Tüketimi</h2>
-                        <p>Adınızı, günlük kalori alımınızı ve su miktarınızı girin.</p>
-                    </div>
-
-                    <div class="input-block">
-                        <label for="username">👤 Adınız Soyadınız</label>
-                        <input type="text" id="username" required placeholder="Örn: Nida Selen">
+                        <h2>Günlük beslenme ve su tüketimi</h2>
+                        <p>Kayıt tarihini, adınızı, günlük kalori alımınızı ve su miktarınızı girin.</p>
                     </div>
 
                     <div class="two-col-inputs">
                         <div class="input-block">
-                            <label for="userHeight">📏 Boy (cm)</label>
+                            <label for="username"><i data-lucide="user"></i> Adınız soyadınız</label>
+                            <input type="text" id="username" required placeholder="Örn: Nida Selen">
+                        </div>
+                        <div class="input-block">
+                            <label for="entryDateInput"><i data-lucide="calendar-days"></i> Kayıt tarihi</label>
+                            <input type="text" id="entryDateInput" required placeholder="Tarih seçin" readonly>
+                        </div>
+                    </div>
+
+                    <div class="two-col-inputs">
+                        <div class="input-block">
+                            <label for="userHeight"><i data-lucide="ruler"></i> Boy (cm)</label>
                             <input type="number" id="userHeight" min="100" max="250" placeholder="Örn: 168">
                         </div>
                         <div class="input-block">
-                            <label for="userWeight">⚖️ Kilo (kg)</label>
+                            <label for="userWeight"><i data-lucide="scale"></i> Kilo (kg)</label>
                             <input type="number" id="userWeight" min="30" max="250" step="0.1" placeholder="Örn: 58">
                         </div>
                     </div>
 
                     <div class="input-block">
                         <div class="label-row">
-                            <label for="dailyCalory">🔥 Günlük Kalori (kcal)</label>
+                            <label for="dailyCalory"><i data-lucide="flame"></i> Günlük kalori (kcal)</label>
                             <div class="quick-pills">
                                 <button type="button" class="pill-btn" data-target="dailyCalory" data-val="1600">1600</button>
                                 <button type="button" class="pill-btn" data-target="dailyCalory" data-val="2000">2000</button>
@@ -153,7 +173,7 @@
 
                     <div class="input-block">
                         <div class="label-row">
-                            <label for="literOfWater">💧 Su Tüketimi (Litre)</label>
+                            <label for="literOfWater"><i data-lucide="droplets"></i> Su tüketimi (Litre)</label>
                             <span class="live-badge" id="waterLiveBadge">2.5 L = 2500 ml</span>
                         </div>
                         <input type="number" step="0.1" min="0" max="20" id="literOfWater" required placeholder="Örn: 2.5">
@@ -161,19 +181,20 @@
                     </div>
 
                     <button type="button" class="btn-primary next-btn" id="toStep2Btn">
-                        Sonraki Adım: Uyku ve Egzersiz →
+                        <span>Sonraki adım: Uyku ve egzersiz</span>
+                        <i data-lucide="arrow-right"></i>
                     </button>
                 </div>
 
                 <div class="form-step" id="step2">
                     <div class="step-header">
-                        <h2>Uyku Düzeni ve Fiziksel Aktivite</h2>
-                        <p>Uyku sürenizi ve bugün yaptığınız aktivite türünü seçin.</p>
+                        <h2>Uyku düzeni ve fiziksel aktivite</h2>
+                        <p>Uyku sürenizi ve seçili günde yaptığınız aktivite türünü belirleyin.</p>
                     </div>
 
                     <div class="input-block">
                         <div class="label-row">
-                            <label for="sleepingtime">😴 Uyku Süresi (Saat)</label>
+                            <label for="sleepingtime"><i data-lucide="moon"></i> Uyku süresi (Saat)</label>
                             <span class="live-badge" id="sleepLiveBadge">7.5 saat</span>
                         </div>
                         <input type="number" step="0.5" min="0" max="24" id="sleepingtime" required placeholder="Örn: 7.5">
@@ -182,7 +203,7 @@
 
                     <div class="input-block">
                         <div class="label-row">
-                            <label for="exercisetime">⏱️ Egzersiz Süresi (Dakika)</label>
+                            <label for="exercisetime"><i data-lucide="timer"></i> Egzersiz süresi (Dakika)</label>
                             <div class="quick-pills">
                                 <button type="button" class="pill-btn" data-target="exercisetime" data-val="20">20 dk</button>
                                 <button type="button" class="pill-btn" data-target="exercisetime" data-val="40">40 dk</button>
@@ -193,7 +214,7 @@
                     </div>
 
                     <div class="input-block">
-                        <label>🏃 Egzersiz Türünü Seçin</label>
+                        <label><i data-lucide="footprints"></i> Egzersiz türünü seçin</label>
                         <select id="exercisetype" class="hidden-select">
                             <option value="walking">Yürüyüş</option>
                             <option value="running">Koşu</option>
@@ -205,35 +226,41 @@
 
                         <div class="activity-grid" id="activityGrid">
                             <div class="activity-card selected" data-value="walking">
-                                <span class="act-icon">🚶</span>
+                                <i data-lucide="footprints"></i>
                                 <span>Yürüyüş</span>
                             </div>
                             <div class="activity-card" data-value="running">
-                                <span class="act-icon">🏃</span>
+                                <i data-lucide="wind"></i>
                                 <span>Koşu</span>
                             </div>
                             <div class="activity-card" data-value="fitness">
-                                <span class="act-icon">🏋️</span>
+                                <i data-lucide="dumbbell"></i>
                                 <span>Fitness</span>
                             </div>
                             <div class="activity-card" data-value="pilates">
-                                <span class="act-icon">🧘</span>
+                                <i data-lucide="heart-pulse"></i>
                                 <span>Pilates</span>
                             </div>
                             <div class="activity-card" data-value="swimming">
-                                <span class="act-icon">🏊</span>
+                                <i data-lucide="waves"></i>
                                 <span>Yüzme</span>
                             </div>
                             <div class="activity-card" data-value="resting/nothing">
-                                <span class="act-icon">🛋️</span>
+                                <i data-lucide="sofa"></i>
                                 <span>Dinlenme</span>
                             </div>
                         </div>
                     </div>
 
                     <div class="btn-row">
-                        <button type="button" class="btn-secondary" id="backToStep1Btn">← Geri</button>
-                        <button type="submit" class="btn-primary submit-btn">✨ GÜNÜ KAYDET & ANALİZ ET</button>
+                        <button type="button" class="btn-secondary" id="backToStep1Btn">
+                            <i data-lucide="arrow-left"></i>
+                            <span>Geri</span>
+                        </button>
+                        <button type="submit" class="btn-primary submit-btn" id="submitDailyBtn">
+                            <i data-lucide="sparkles"></i>
+                            <span>Günü kaydet ve analiz et</span>
+                        </button>
                     </div>
                 </div>
             </form>
@@ -244,28 +271,37 @@
                 <div class="panel-top">
                     <div class="ai-title">
                         <span class="pulse-dot"></span>
-                        <h2>Gemini AI Kişisel Sağlık Koçu</h2>
+                        <h2>AI Sağlık Değerlendirmesi</h2>
                     </div>
-                    <span class="status-pill" id="aiStatus">Veri Bekleniyor</span>
+                    <span class="status-pill" id="aiStatus">Veri bekleniyor</span>
                 </div>
 
                 <div id="aiResponseBox" class="ai-output">
                     <div class="placeholder-box">
-                        <div class="placeholder-icon">🩺</div>
-                        <h3>Günlük Analiziniz Hazırlanmaya Hazır</h3>
-                        <p>Sol taraftaki 2 adımlı sağlık formunu doldurup <strong>"GÜNÜ KAYDET & ANALİZ ET"</strong> butonuna bastığınızda size özel 3 altın sağlık tavsiyesi burada oluşturulacaktır.</p>
+                        <div class="placeholder-icon-wrap">
+                            <i data-lucide="stethoscope"></i>
+                        </div>
+                        <h3>Günlük analiziniz hazırlanmaya hazır</h3>
+                        <p>Sol taraftaki formu doldurup <strong>"Günü kaydet ve analiz et"</strong> butonuna bastığınızda genel değerlendirmeniz ve 3 kişisel öneriniz burada görünür.</p>
                     </div>
                 </div>
 
                 <div class="ai-footer-actions" id="aiActionButtons" style="display: none;">
-                    <button type="button" class="btn-outline" id="goToReportBtn">📄 Resmi PDF Sağlık Raporunu Görüntüle →</button>
+                    <button type="button" class="btn-outline" id="goToReportBtn">
+                        <i data-lucide="file-text"></i>
+                        <span>Sağlık raporunu görüntüle</span>
+                        <i data-lucide="arrow-right"></i>
+                    </button>
                 </div>
             </section>
 
             <section class="glass-card history-panel">
                 <div class="panel-top">
-                    <h2>🗂️ Son Kaydedilen Günlük Veriler</h2>
-                    <button type="button" class="tab-btn highlight-tab" id="clearHistoryBtn">Geçmişi Sıfırla</button>
+                    <h2>Son kaydedilen günlük veriler</h2>
+                    <button type="button" class="tab-btn" id="clearHistoryBtn">
+                        <i data-lucide="trash-2"></i>
+                        <span>Geçmişi sıfırla</span>
+                    </button>
                 </div>
                 <div class="table-responsive">
                     <table class="history-table">
@@ -289,75 +325,113 @@
         <div class="glass-card">
             <div class="panel-top">
                 <div>
-                    <h2>📊 7 Günlük Sağlık & Aktivite Trend Analizi</h2>
+                    <h2>7 günlük sağlık ve aktivite trend analizi</h2>
                     <p class="sub-text">Haftalık su tüketimi, kalori dengesi, uyku süresi ve egzersiz performansınız</p>
                 </div>
                 <div class="chart-tabs">
-                    <button type="button" class="tab-btn active" data-chart="hydration">Su & Egzersiz</button>
-                    <button type="button" class="tab-btn" data-chart="recovery">Uyku & Kalori</button>
+                    <button type="button" class="tab-btn active" data-chart="hydration">Su ve egzersiz</button>
+                    <button type="button" class="tab-btn" data-chart="recovery">Uyku ve kalori</button>
                 </div>
             </div>
             <div class="canvas-box-large">
                 <canvas id="healthChart"></canvas>
+            </div>
+
+            <div class="weekly-ai-section">
+                <div class="weekly-ai-header">
+                    <div>
+                        <h3>7 günlük yapay zeka trend değerlendirmesi</h3>
+                        <p class="sub-text">Son 7 günlük kayıtlarınız üzerinden haftalık analiz ve hareket planı oluşturun.</p>
+                    </div>
+                    <div class="weekly-btn-group">
+                        <button type="button" class="btn-secondary inline-btn" id="goToReportFromAnalyticsBtn">
+                            <i data-lucide="printer"></i>
+                            <span>PDF raporuna git</span>
+                        </button>
+                        <button type="button" class="btn-primary weekly-btn" id="generateWeeklyAiBtn">
+                            <i data-lucide="sparkles"></i>
+                            <span>Haftalık AI raporu oluştur</span>
+                        </button>
+                    </div>
+                </div>
+                <div id="weeklyAiResultBox" class="ai-output weekly-output">
+                    <p class="muted-center">Haftalık trend raporunuzu görüntülemek için <strong>"Haftalık AI raporu oluştur"</strong> butonuna tıklayın.</p>
+                </div>
             </div>
         </div>
     </section>
 
     <section class="single-container view-section" id="reportView">
         <div class="report-actions-bar">
-            <h2>📄 Kişiselleştirilmiş Sağlık & Yaşam Analiz Raporu</h2>
-            <button type="button" class="btn-primary print-btn" onclick="window.print()">🖨️ Raporu PDF Olarak İndir / Yazdır</button>
+            <h2>Kişiselleştirilmiş sağlık ve yaşam analiz raporu</h2>
+            <button type="button" class="btn-primary print-btn" onclick="window.print()">
+                <i data-lucide="printer"></i>
+                <span>Raporu PDF olarak indir / yazdır</span>
+            </button>
         </div>
 
         <div class="official-report-paper" id="printableReport">
             <div class="report-header">
                 <div>
-                    <span class="report-tag">RESMİ SAĞLIK & WELLNESS ÇIKTISI</span>
+                    <span class="report-tag">SAĞLIK VE WELLNESS RAPORU</span>
                     <h1>VitalPulse Dijital Sağlık Raporu</h1>
-                    <p>Yapay Zeka Destekli Günlük Yaşam Takip Sistemi</p>
+                    <p>Yapay zeka destekli günlük ve haftalık yaşam takip özeti</p>
                 </div>
                 <div class="report-code-box">
                     <span>RAPOR KODU</span>
-                    <strong id="reportSerialCode">VP-2026-849</strong>
-                    <small id="reportIssueDate">Tarih: 15.12.2026</small>
+                    <strong id="reportSerialCode">VP-2026-001</strong>
+                    <small id="reportIssueDate">Tarih: 2026-12-17</small>
                 </div>
             </div>
 
             <div class="report-patient-info">
-                <div><span>DANIŞAN ADI:</span> <strong id="repPatientName">Nida Selen</strong></div>
-                <div><span>VKİ DURUMU:</span> <strong id="repPatientBmi">Normal (20.5)</strong></div>
-                <div><span>AKTİVİTE TÜRÜ:</span> <strong id="repActivityType">Yürüyüş</strong></div>
+                <div><span>Danışan adı:</span> <strong id="repPatientName">Belirtilmedi</strong></div>
+                <div><span>VKİ durumu:</span> <strong id="repPatientBmi">Hesaplanmadı</strong></div>
+                <div><span>Aktivite türü:</span> <strong id="repActivityType">Yürüyüş</strong></div>
             </div>
 
             <div class="report-metrics-grid">
                 <div class="rep-box">
-                    <span>Günlük Kalori</span>
-                    <strong id="repCalory">2000 kcal</strong>
+                    <span>Günlük kalori</span>
+                    <strong id="repCalory">0 kcal</strong>
                 </div>
                 <div class="rep-box">
-                    <span>Su Tüketimi</span>
-                    <strong id="repWater">2500 ml</strong>
+                    <span>Su tüketimi</span>
+                    <strong id="repWater">0 ml</strong>
                 </div>
                 <div class="rep-box">
-                    <span>Uyku Süresi</span>
-                    <strong id="repSleep">7.5 Saat</strong>
+                    <span>Uyku süresi</span>
+                    <strong id="repSleep">0 saat</strong>
                 </div>
                 <div class="rep-box">
-                    <span>Egzersiz Süresi</span>
-                    <strong id="repExercise">45 Dakika</strong>
+                    <span>Egzersiz süresi</span>
+                    <strong id="repExercise">0 dakika</strong>
                 </div>
             </div>
 
             <div class="report-ai-section">
-                <h3>🤖 Gemini AI Değerlendirme ve Öneriler</h3>
-                <div id="repAiSummary">
-                    <p>Günlük verileriniz kaydedildiğinde yapay zeka değerlendirme notları otomatik olarak bu alana işlenir.</p>
+                <h3>Günlük değerlendirme ve kişisel öneriler</h3>
+                <div id="repAiSummary" class="formatted-ai-text">
+                    <p>Günlük verileriniz kaydedildiğinde değerlendirme notları otomatik olarak bu alana işlenir.</p>
+                </div>
+            </div>
+
+            <div class="report-ai-section weekly-report-section">
+                <h3>7 günlük trend özeti ve haftalık plan</h3>
+                <div id="repWeeklyStats" class="rep-weekly-stats">
+                    <span>Henüz haftalık kayıt özeti hesaplanmadı.</span>
+                </div>
+                <div id="repWeeklyAiSummary" class="formatted-ai-text">
+                    <p>7 Günlük Analiz sekmesinden haftalık AI raporu oluşturduğunuzda bu bölüm otomatik olarak doldurulur.</p>
                 </div>
             </div>
 
             <div class="report-footer">
-                <p>Bu belge VitalPulse Kişiselleştirilmiş Sağlık Sistemi tarafından otomatik oluşturulmuştur. Tıbbi teşhis yerine geçmez.</p>
-                <div class="qr-mock">▮▯▮▮▯▮▯▮<br><small>DOĞRULANMIŞ KAYIT</small></div>
+                <p>Bu belge VitalPulse Kişiselleştirilmiş Sağlık Sistemi tarafından oluşturulmuştur. Tıbbi teşhis veya tedavi yerine geçmez.</p>
+                <div class="doc-verify-box">
+                    <strong>Belge durumu: Onaylı sistem çıktısı</strong>
+                    <span id="reportGeneratedAt">Oluşturulma: --</span>
+                </div>
             </div>
         </div>
     </section>
@@ -365,25 +439,27 @@
     <div class="modal-overlay" id="profileModal">
         <div class="modal-card">
             <div class="modal-header">
-                <h3>👤 VitalPulse Kullanıcı Profili</h3>
-                <button type="button" class="close-modal" id="closeProfileModal">✕</button>
+                <h3><i data-lucide="user-circle"></i> VitalPulse kullanıcı profili</h3>
+                <button type="button" class="close-modal" id="closeProfileModal">
+                    <i data-lucide="x"></i>
+                </button>
             </div>
             <p class="modal-desc">Bilgilerinizi kaydedin; formlarda ve PDF sağlık raporunuzda otomatik kullanılsın.</p>
             <div class="input-block">
-                <label>Ad Soyad</label>
+                <label for="modalNameInput">Ad soyad</label>
                 <input type="text" id="modalNameInput" placeholder="Örn: Nida Selen">
             </div>
             <div class="two-col-inputs">
                 <div class="input-block">
-                    <label>Boy (cm)</label>
+                    <label for="modalHeightInput">Boy (cm)</label>
                     <input type="number" id="modalHeightInput" placeholder="168">
                 </div>
                 <div class="input-block">
-                    <label>Kilo (kg)</label>
+                    <label for="modalWeightInput">Kilo (kg)</label>
                     <input type="number" id="modalWeightInput" placeholder="58">
                 </div>
             </div>
-            <button type="button" class="btn-primary" id="saveProfileBtn">Profili Kaydet</button>
+            <button type="button" class="btn-primary" id="saveProfileBtn">Profili kaydet</button>
         </div>
     </div>
 
