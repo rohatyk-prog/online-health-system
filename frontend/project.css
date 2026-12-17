@@ -500,6 +500,34 @@ input:focus { outline: none; border-color: var(--primary); }
 .history-table th, .history-table td { padding: 9px 11px; border-bottom: 1px solid var(--border); }
 .history-table th { color: var(--text-muted); font-weight: 700; font-size: 0.77rem; }
 
+.btn-delete-row {
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(220, 38, 38, 0.35);
+    background: rgba(239, 68, 68, 0.08);
+    color: #dc2626;
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.18s, color 0.18s, border-color 0.18s;
+}
+.btn-delete-row:hover {
+    background: #dc2626;
+    border-color: #dc2626;
+    color: #ffffff;
+}
+[data-theme="dark"] .btn-delete-row {
+    background: rgba(239, 68, 68, 0.14);
+    border-color: rgba(248, 113, 113, 0.4);
+    color: #fca5a5;
+}
+[data-theme="dark"] .btn-delete-row:hover {
+    background: #dc2626;
+    border-color: #dc2626;
+    color: #ffffff;
+}
+
 .chart-tabs { display: flex; gap: 8px; }
 .tab-btn {
     padding: 6px 12px;

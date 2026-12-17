@@ -83,7 +83,7 @@ function renderStructuredDailyAdvice(rawText) {
 
 function renderStructuredWeeklyReport(rawText) {
     if (!rawText) return `<div class="formatted-ai-text">Rapor verisi bulunamadı.</div>`;
-    const dayRegex = /^(?:\*\*|-|\*|\d+[\.\)])?\s*(Pazartesi|Salı|Çarşamba|Perşembe|Cuma|Cumartesi|Pazar)\b[:\s\-–*]*(.+)$/i;
+    const dayRegex = /^(?:\*\*|-|\*|\d+[\.\)])?\s*(Pazartesi|Salı|Çarşamba|Perşembe|Cuma|Cumartesi|Pazar)(?=\s*[:\-–—]|\s|$)[:\s\-–—*]*(.+)$/i;
     const rawLines = rawText.split(/\r?\n/);
     const planRows = [];
     const otherLines = [];
@@ -377,7 +377,7 @@ function renderHistoryTable() {
     const tbody = document.getElementById("historyTableBody");
     tbody.innerHTML = "";
     if (!savedLogs.length) {
-        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);">Henüz kayıt bulunmuyor.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);">Henüz kayıt bulunmuyor.</td></tr>`;
         return;
     }
     savedLogs.slice(-7).reverse().forEach(item => {
@@ -388,10 +388,11 @@ function renderHistoryTable() {
             <td>${item.water_ml} ml</td>
             <td>${item.sleep_hours} sa</td>
             <td>${item.exercise_minutes} dk (${actLabel})</td>
-            <td><button onclick="deleteLog(${item.id})">Sil</button></td>
+            <td><button type="button" class="btn-delete-row" onclick="deleteLog(${item.id})" aria-label="Kaydı sil">Sil</button></td>
         </tr>`;
     });
 }
+
 async function deleteLog(id) {
     if (!confirm("Bu kaydı silmek istediğinize emin misiniz?")) return;
 
@@ -401,13 +402,13 @@ async function deleteLog(id) {
         });
 
         if (!res.ok) {
-            alert("Kayıt silinemedi.");
+            alert(`Kayıt silinemedi (Sunucu Hatası: ${res.status})`);
             return;
         }
 
         await fetchDatabaseLogs();
     } catch (err) {
-        alert("Sunucuya bağlanılamadı.");
+        alert("Sunucuya bağlanılamadığı için kayıt silinemedi.");
     }
 }
 const ctx = document.getElementById("healthChart").getContext("2d");
