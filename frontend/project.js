@@ -388,10 +388,28 @@ function renderHistoryTable() {
             <td>${item.water_ml} ml</td>
             <td>${item.sleep_hours} sa</td>
             <td>${item.exercise_minutes} dk (${actLabel})</td>
+            <td><button onclick="deleteLog(${item.id})">Sil</button></td>
         </tr>`;
     });
 }
+async function deleteLog(id) {
+    if (!confirm("Bu kaydı silmek istediğinize emin misiniz?")) return;
 
+    try {
+        const res = await fetch(`${LOGS_API}/${id}`, {
+            method: "DELETE"
+        });
+
+        if (!res.ok) {
+            alert("Kayıt silinemedi.");
+            return;
+        }
+
+        await fetchDatabaseLogs();
+    } catch (err) {
+        alert("Sunucuya bağlanılamadı.");
+    }
+}
 const ctx = document.getElementById("healthChart").getContext("2d");
 let currentChartMode = "hydration";
 
